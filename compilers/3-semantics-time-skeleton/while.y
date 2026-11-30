@@ -152,6 +152,19 @@ assignment:
 		   ss << get_line_number() << ": Type error." << std::endl;
 		   error( ss.str().c_str() );
 		}
+        if ( symbol_table[*$1].decl_type == time_type )
+        {
+            if ( symbol_table[*$1].assigned )
+            {
+                std::stringstream ss;
+                ss << "Semantic error. Set time_type var only once" << std::endl;
+                error( ss.str().c_str() );
+            }
+            else
+            {
+                symbol_table[*$1].assigned = true;
+            }
+        }
         delete $1;
         delete $3;
     }

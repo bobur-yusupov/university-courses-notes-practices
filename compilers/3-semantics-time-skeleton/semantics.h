@@ -14,10 +14,12 @@ enum type {
 struct var_data {
 	int decl_row;
 	type decl_type;
-	var_data(){}
+	bool assigned;
+	var_data() : decl_row(0), decl_type(integer), assigned(false) {}
 	var_data(int i, type t)
 	{
 		decl_row = i;
 		decl_type = t;
+		assigned = false;
 	}
 };
