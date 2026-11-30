@@ -10,7 +10,7 @@
 
 %token T_PROGRAM T_BEGIN T_END
 
-%token T_INTEGER T_BOOLEAN
+%token T_INTEGER T_BOOLEAN T_TIME_TYPE
 
 %token T_SEMICOLON
 %token T_SKIP
@@ -23,7 +23,6 @@
 %token T_TRUE T_FALSE
 %token T_NUM
 %token <name> T_ID
-%token T_TIME
 %token T_TIME_LIT
 %token T_HOUR
 %token T_MINUTE
@@ -87,9 +86,17 @@ declaration:
         delete $2;
     }
 |
-    T_TIME T_ID T_SEMICOLON
+    T_TIME_TYPE T_ID T_SEMICOLON
     {
-    
+			if( symbol_table.count(*$2) > 0 )
+			{
+				std::stringstream ss;
+				ss << "Re-declared variable: " << *$2 << ".\n"
+				<< "Line of previous declaration: " << symbol_table[*$2].decl_row << std::endl;
+				error( ss.str().c_str() );
+			}
+			symbol_table[*$2] = var_data( get_line_number(), time_type );
+        delete $2;
     }
 ;
 
@@ -332,7 +339,7 @@ expression:
 |
     expression T_EQ expression
     {
-		if(*$1 != *$3)
+		if(*$1 != *$3 || *$1 == time_type)
 		{
 		   std::stringstream ss;
 		   ss << get_line_number() << ": Type error." << std::endl;
@@ -389,11 +396,29 @@ expression:
 |
     T_HOUR T_OPEN expression T_CLOSE
     {
-    
+        if ( *$3 != time_type )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error. Expression must be time_type" << std::endl;
+            error ( ss.str().c_str() );
+        }
+
+        $$ = new type(integer);
+
+        delete $3;
     }
 |
     T_MINUTE T_OPEN expression T_CLOSE
     {
-    
+        if ( *$3 != time_type )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error. Expression must be time_type" << std::endl;
+            error ( ss.str().c_str() );
+        }
+
+        $$ = new type(integer);
+
+        delete $3;
     }
 ;

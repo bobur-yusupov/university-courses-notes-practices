@@ -17,7 +17,6 @@ begin       return Parser::T_BEGIN;
 end         return Parser::T_END;
 integer     return Parser::T_INTEGER; 
 boolean     return Parser::T_BOOLEAN;
-time        return Parser::T_TIME;
 skip        return Parser::T_SKIP;
 if          return Parser::T_IF;
 then        return Parser::T_THEN;
@@ -49,6 +48,8 @@ minute      return Parser::T_MINUTE;
 {DIGIT}+	return Parser::T_NUM;
 true        return Parser::T_TRUE;
 false       return Parser::T_FALSE;
+
+time_type   return Parser::T_TIME_TYPE;
 
 "#".*\n    // nothing to do
 

@@ -1,0 +1,6 @@
+program time_check
+  integer a;
+  integer h;
+begin
+  h := hour(a);
+end

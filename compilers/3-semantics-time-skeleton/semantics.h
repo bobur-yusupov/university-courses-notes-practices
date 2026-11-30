@@ -8,6 +8,7 @@
 enum type {
     integer,
     boolean,
+	time_type,
 };
 
 struct var_data {

@@ -1,0 +1,9 @@
+program time_check
+  time_type a;
+begin
+  if hour(a) < 12 then
+    skip;
+  else
+    skip;
+  endif
+end
