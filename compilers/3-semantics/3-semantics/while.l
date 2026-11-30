@@ -51,6 +51,10 @@ false       return Parser::T_FALSE;
 
 "++"        return Parser::T_INC;
 "--"        return Parser::T_DEC;
+for         return Parser::T_FOR;
+to          return Parser::T_TO;
+do          return Parser::T_DO;
+done        return Parser::T_DONE;
 
 {LETTER}({LETTER}|{DIGIT}|_)*    return Parser::T_ID;
 

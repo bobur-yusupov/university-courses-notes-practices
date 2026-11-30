@@ -25,6 +25,7 @@
 %token <name> T_ID
 
 %token T_INC T_DEC
+%token T_FOR T_TO
 
 // later line = the operator has higher priority
 %left T_OR T_AND
@@ -127,6 +128,10 @@ statement:
     decrement
     {
     }
+|
+    for_loop
+    {
+    }
 ;
 
 increment:
@@ -164,6 +169,33 @@ decrement:
             error( ss.str().c_str() );
         }
         delete $1;
+    }
+;
+
+for_loop:
+    T_FOR T_ID T_ASSIGN expression T_TO expression T_DO statements T_DONE
+    {
+        if ( symbol_table.count(*$2) == 0 )
+        {
+            std::stringstream ss;
+            ss << "Undeclared variable: " << *$2 << std::endl;
+            error( ss.str().c_str() );
+        }
+        if ( symbol_table[*$2].decl_type != integer )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error. Must be integer." << std::endl;
+            error( ss.str().c_str() );
+        }
+        if ( *$4 != integer || *$6 != integer )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error. All expressions must be integer." << std::endl;
+            error ( ss.str().c_str() );
+        }
+        delete $2;
+        delete $4;
+        delete $6;
     }
 ;
 

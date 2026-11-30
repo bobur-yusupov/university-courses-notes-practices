@@ -1,0 +1,12 @@
+program forloop_ok
+  integer i;
+  integer n;
+  integer total;
+begin
+  read(n);
+  total := 0;
+  for i := 1 to n do
+    total := total + i;
+  done
+  write(total);
+end
