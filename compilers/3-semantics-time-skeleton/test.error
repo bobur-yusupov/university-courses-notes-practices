@@ -1,6 +1,5 @@
 program time_check
-  integer a;
-  integer h;
+  time_type a;
 begin
-  h := hour(a);
+  a := make_time(10, a);
 end

@@ -1,6 +1,9 @@
 program time_check
   time_type a;
+  integer h;
 begin
+  a := make_time(10, 30);
+  h := hour(a);
   if hour(a) < 12 then
     skip;
   else

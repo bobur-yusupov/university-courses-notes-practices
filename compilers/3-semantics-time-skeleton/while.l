@@ -50,6 +50,8 @@ true        return Parser::T_TRUE;
 false       return Parser::T_FALSE;
 
 time_type   return Parser::T_TIME_TYPE;
+make_time   return Parser::T_MAKE_TIME;
+","         return Parser::T_COMMA;
 
 "#".*\n    // nothing to do
 

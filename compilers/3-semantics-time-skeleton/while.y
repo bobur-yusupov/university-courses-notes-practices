@@ -26,6 +26,7 @@
 %token T_TIME_LIT
 %token T_HOUR
 %token T_MINUTE
+%token T_MAKE_TIME, T_COMMA
 
 // later line = the operator has higher priority
 
@@ -420,5 +421,19 @@ expression:
         $$ = new type(integer);
 
         delete $3;
+    }
+|
+    T_MAKE_TIME T_OPEN expression T_COMMA expression T_CLOSE
+    {
+        if ( *$3 != integer || *$5 != integer )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error. Parameters must be integer values." << std::endl;
+            error ( ss.str().c_str() );
+        }
+
+        $$ = new type(time_type);
+        delete $3;
+        delete $5;
     }
 ;
