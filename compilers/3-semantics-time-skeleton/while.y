@@ -249,26 +249,40 @@ expression:
 |
     expression T_ADD expression
     {
-		if(*$1 != integer || *$3 != integer)
+		if(*$1 == time_type && *$3 == integer)
+		{
+		    $$ = new type(time_type);
+		}
+		else if(*$1 == integer && *$3 == integer)
+		{
+		    $$ = new type(integer);
+		}
+		else
 		{
 		   std::stringstream ss;
 		   ss << get_line_number() << ": Type error." << std::endl;
 		   error( ss.str().c_str() );
 		}
-		$$ = new type(integer);
         delete $1;
         delete $3;
     }
 |
     expression T_SUB expression
     {
-		if(*$1 != integer || *$3 != integer)
+		if(*$1 == time_type && *$3 == integer)
+		{
+		    $$ = new type(time_type);
+		}
+		else if(*$1 == integer && *$3 == integer)
+		{
+		    $$ = new type(integer);
+		}
+		else
 		{
 		   std::stringstream ss;
 		   ss << get_line_number() << ": Type error." << std::endl;
 		   error( ss.str().c_str() );
 		}
-		$$ = new type(integer);
         delete $1;
         delete $3;
     }

@@ -1,5 +1,7 @@
 program time_check
   time_type a;
+  integer n;
 begin
-  a := make_time(10, a);
+  a := make_time(10, 30);
+  a := n + a;
 end
