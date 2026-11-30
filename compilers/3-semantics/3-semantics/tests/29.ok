@@ -1,0 +1,18 @@
+program increment
+  integer i;
+  integer n;
+  boolean found;
+begin
+  read(n);
+  i := 0;
+  found := false;
+  while i < n do
+    i++;
+    if i = n then
+      found := true;
+    endif
+  done
+  i++;
+  write(i);
+  write(found);
+end

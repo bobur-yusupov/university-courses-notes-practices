@@ -1,0 +1,7 @@
+program increment_bool
+  boolean flag;
+begin
+  flag := true;
+  flag++;
+  write(flag);
+end

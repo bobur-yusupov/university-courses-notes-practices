@@ -49,6 +49,9 @@ false       return Parser::T_FALSE;
 
 "#".*\n    // nothing to do
 
+"++"        return Parser::T_INC;
+"--"        return Parser::T_DEC;
+
 {LETTER}({LETTER}|{DIGIT}|_)*    return Parser::T_ID;
 
 {WS}+   // nothing to do

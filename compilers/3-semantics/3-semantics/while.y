@@ -24,6 +24,8 @@
 %token T_NUM
 %token <name> T_ID
 
+%token T_INC T_DEC
+
 // later line = the operator has higher priority
 %left T_OR T_AND
 %left T_EQ
@@ -116,6 +118,52 @@ statement:
 |
     loop
     {
+    }
+|
+    increment
+    {
+    }
+|
+    decrement
+    {
+    }
+;
+
+increment:
+    T_ID T_INC T_SEMICOLON
+    {
+        if( symbol_table.count(*$1) == 0 )
+        {
+            std::stringstream ss;
+            ss << "Undeclared variable: " << *$1 << std::endl;
+            error( ss.str().c_str() );
+        }
+        if( symbol_table[*$1].decl_type != integer )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error." << std::endl;
+            error( ss.str().c_str() );
+        }
+        delete $1;
+    }
+;
+
+decrement:
+    T_ID T_DEC T_SEMICOLON
+    {
+        if( symbol_table.count(*$1) == 0 )
+        {
+            std::stringstream ss;
+            ss << "Undeclared variable: " << *$1 << std::endl;
+            error( ss.str().c_str() );
+        }
+        if( symbol_table[*$1].decl_type != integer )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error." << std::endl;
+            error( ss.str().c_str() );
+        }
+        delete $1;
     }
 ;
 
