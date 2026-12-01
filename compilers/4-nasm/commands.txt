@@ -1,0 +1,14 @@
+nasm -f elf32 5.asm -o 5.o
+gcc -m32 -no-pie -z noexecstack 5.o io.o -o 5
+
+eax = 20
+ebx = 6
+
+eax = 14
+eax = 13
+
+ecx = 13
+
+ecx = 26
+
+ecx = 26 - 6 = 20
