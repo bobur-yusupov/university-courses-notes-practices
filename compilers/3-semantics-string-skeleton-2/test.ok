@@ -1,0 +1,15 @@
+program length_ok
+    string s;
+    string t;
+    integer n;
+    boolean b;
+begin
+    s := "hello";
+    t := "x";
+    n := length(s);
+    write(n);
+    write(length("abc") + length(s));
+    b := length(s) < length(t) + 10;
+    write(b);
+    write(t + s + "!");
+end

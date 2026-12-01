@@ -26,6 +26,7 @@
 %token T_STRING
 %token T_LENGTH
 %token T_STRING_LIT
+%token T_STRING_TYPE
 
 // later line = the operator has higher priority
 
@@ -88,7 +89,15 @@ declaration:
 |
     T_STRING T_ID T_SEMICOLON
     {
-    
+		if( symbol_table.count(*$2) > 0 )
+		{
+			std::stringstream ss;
+			ss << "Re-declared variable: " << *$2 << ".\n"
+			<< "Line of previous declaration: " << symbol_table[*$2].decl_row << std::endl;
+			error( ss.str().c_str() );
+		}
+		symbol_table[*$2] = var_data( get_line_number(), string_type );
+        delete $2;
     }
 ;
 
@@ -223,7 +232,7 @@ expression:
 |
     T_STRING_LIT
     {
-    
+		$$ = new type(string_type);
     }
 |
     T_ID
@@ -240,13 +249,20 @@ expression:
 |
     expression T_ADD expression
     {
-		if(*$1 != integer || *$3 != integer)
-		{
-		   std::stringstream ss;
-		   ss << get_line_number() << ": Type error." << std::endl;
-		   error( ss.str().c_str() );
-		}
-		$$ = new type(integer);
+        if (*$1 == string_type && *$3 == string_type)
+        {
+            $$ = new type(string_type);
+        }
+        else if (*$1 == integer && *$3 == integer)
+        {
+            $$ = new type(integer);
+        }
+        else
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error. Both expressions must be string or both integer." << std::endl;
+            error( ss.str().c_str() );
+        }
         delete $1;
         delete $3;
     }
@@ -388,6 +404,13 @@ expression:
 |
     T_LENGTH T_OPEN expression T_CLOSE
     {
-    
+        if ( *$3 != string_type )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error. Only string_type is expected." << std::endl;
+            error( ss.str().c_str() );
+        }
+		$$ = new type(integer);
+        delete $3;
     }
 ;

@@ -49,6 +49,8 @@ mod         return Parser::T_MOD;
 true        return Parser::T_TRUE;
 false       return Parser::T_FALSE;
 
+string_type return Parser::T_STRING_TYPE;
+
 "#".*\n    // nothing to do
 
 {LETTER}({LETTER}|{DIGIT}|_)*    return Parser::T_ID;

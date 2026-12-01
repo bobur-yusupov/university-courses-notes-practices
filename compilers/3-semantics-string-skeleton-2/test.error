@@ -1,0 +1,10 @@
+program length_error
+    string s;
+    integer x;
+    integer n;
+begin
+    s := "hello";
+    x := 5;
+    n := length(x);
+    write(n);
+end

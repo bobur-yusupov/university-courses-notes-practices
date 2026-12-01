@@ -8,6 +8,7 @@
 enum type {
     integer,
     boolean,
+	string_type,
 };
 
 struct var_data {
