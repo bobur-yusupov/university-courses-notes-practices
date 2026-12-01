@@ -11,5 +11,6 @@ begin
     write(length("abc") + length(s));
     b := length(s) < length(t) + 10;
     write(b);
+    t := (t + s) * n;
     write(t + s + "!");
 end

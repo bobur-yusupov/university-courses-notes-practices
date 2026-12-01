@@ -282,13 +282,20 @@ expression:
 |
     expression T_MUL expression
     {
-		if(*$1 != integer || *$3 != integer)
-		{
-		   std::stringstream ss;
-		   ss << get_line_number() << ": Type error." << std::endl;
-		   error( ss.str().c_str() );
-		}
-		$$ = new type(integer);
+        if (*$1 == string_type && *$3 == integer)
+        {
+            $$ = new type(string_type);
+        }
+        else if (*$1 == integer && *$3 == integer)
+        {
+            $$ = new type(integer);
+        }
+        else
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error. Expected string * integer or integer * integer." << std::endl;
+            error( ss.str().c_str() );
+        }
         delete $1;
         delete $3;
     }
