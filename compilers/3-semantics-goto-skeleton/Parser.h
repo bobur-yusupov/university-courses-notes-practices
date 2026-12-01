@@ -15,6 +15,7 @@ class Parser: public ParserBase
     private:
         yyFlexLexer lexer;
         std::map<std::string,var_data> symbol_table;
+        std::map<std::string,int> label_table;
         #if BISONCPP_VSN >= 602
             void error();    // called on (syntax) errors
         #endif

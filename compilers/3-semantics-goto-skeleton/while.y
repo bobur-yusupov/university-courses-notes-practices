@@ -122,10 +122,26 @@ statement:
 |
     T_ID T_COLON
     {
+		if( label_table.count(*$1) > 0 )
+		{
+			std::stringstream ss;
+			ss << "Re-declared label: " << *$1 << ".\n"
+			<< "Line of previous declaration: " << label_table[*$1] << std::endl;
+			error( ss.str().c_str() );
+		}
+		label_table[*$1] = get_line_number();
+        delete $1;
     }
 |
     T_GOTO T_ID
     {
+		if( label_table.count(*$2) == 0 )
+		{
+			std::stringstream ss;
+			ss << "Jump to undeclared or forward label: " << *$2 << std::endl;
+			error( ss.str().c_str() );
+		}
+        delete $2;
     }
 ;
 
