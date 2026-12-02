@@ -1,0 +1,45 @@
+section .data    ; variables WITH a starting value
+X   dd  5        ; X is 4 bytes, starts as 5
+
+section .bss     ; variables WITHOUT a starting value
+Z   resd  1      ; Z is 4 bytes, value unknown
+
+section .text    ; code
+
+Size words
+Size             Define with value (.data)            Reserve empty(.bss)
+1 byte           db                                   resb
+2 bytes          dw                                   resw
+4 bytes (dword)  dd                                   resd                 <---- dd stands for define dword
+
+dword range(unsigned) 0 - 4.28 billion
+
+d = define
+res = reserve
+b/w/d = byte/word/double word
+
+In the course:
+integer use 4 bytes (dd/resd)
+boolean use 1 byte (resb)
+
+
+X vs [X]
+X ----> is just address, house number in memory
+[X] --> go to that address and what's stored there
+
+mov eax, X        ; eax <--- the ADDRESS of X (some big number like 134529048)
+mov eax, [X]      ; eax <--- the VALUE stored in X (x)
+
+
+mov eax, [X]      ; read: eax <-- X
+mov [X], eax      ; write: X <-- eax
+
+
+Here is a simple pattern:  load into register, work on it, store it back
+mov eax, [X]      ; load
+add eax, 3        ; compute
+mov [X], eax      ; store
+
+IMPORTANT RULE: no memory-to-memory
+mov [X], [Y]      ; NOT ALLOWED
+

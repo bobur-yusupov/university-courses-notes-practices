@@ -1,2 +1,3 @@
 nasm -f elf32 5.asm -o 5.o
+gcc -m32 -c io.c -o io.o
 gcc -m32 -no-pie -z noexecstack 5.o io.o -o 5
