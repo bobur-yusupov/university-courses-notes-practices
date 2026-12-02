@@ -1,0 +1,11 @@
+volatile
+- Applied to a field
+- provides visibility and ordering guarantees
+- does not make threads take turns
+- does not protect a multi-step operation
+
+synchronized
+- applied to a method or block
+- provides visibility and mutual exclusion
+- makes threads take turns using the same lock
+- can protect a whole multi-step operation
