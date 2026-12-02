@@ -43,3 +43,40 @@ mov [X], eax      ; store
 IMPORTANT RULE: no memory-to-memory
 mov [X], [Y]      ; NOT ALLOWED
 
+
+
+mul: multiply
+
+mul ebx     ; eax * ebx   ----> result in edx:eax
+
+
+mul always saves the result in edx:eax  <--- two registers because result may be 64-bit so that's why it splits the number into two registers
+
+No plain numbers
+
+mul 5          ; <---- NOT ALLOWED
+mov ebx, 5
+mul ebx        ; GOOD
+mull dword [Y] ; memory is fine too
+
+mov eax. [X]       ; eax = 5
+mul dword [Y]      ; edx:eax = 5 x 10  --> eax=50, edx = 0
+mov [Z], eax       ; Z = 50
+
+
+div divide
+
+div gives you two answers at once
+
+mov eax, 17
+mov edx, 0
+mov ebx, 5
+div ebx        ; 17 / 5
+               ; eax = 3 (quotient)
+               ; edx = 2 (remainder)
+
+After div                  Holds                 in While 
+eax                        quotient              a / b
+edx                        remainder             a mod b
+
+div divides the number 64-bit number edx:eax, not just eax
