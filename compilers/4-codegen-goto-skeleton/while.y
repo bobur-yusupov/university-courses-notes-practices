@@ -167,7 +167,7 @@ statement:
             error( ss.str().c_str() );
         }
         symbol_table[*$1] = var_data( get_line_number(), goto_label, new_label() );
-        $$ = new std::string("");
+        $$ = new std::string(symbol_table[*$1].label + ":\n");
         delete $1;
     }
 |
@@ -179,7 +179,7 @@ statement:
             ss << "Undeclared label: " << *$2 << std::endl;
             error( ss.str().c_str() );
         }
-        $$ = new std::string("");
+        $$ = new std::string("jmp " + symbol_table[*$2].label + "\n");
         delete $2;
     }
 ;
