@@ -559,7 +559,24 @@ expression:
            ss << get_line_number() << ": Type error." << std::endl;
            error( ss.str().c_str() );
         }
-        $$ = new expression_descriptor(integer, "");
+        std::string start = new_label();
+        std::string end = new_label();
+        $$ = new expression_descriptor(integer, "" +
+            $3->expr_code +
+            "push eax\n" +
+            $1->expr_code +
+            "pop ecx\n" +
+            "mov ebx, eax\n" +
+            "mov eax, 1\n" +
+            start + ":\n" +
+            "cmp ecx, 0\n" +
+            "je near " + end + "\n" +
+            "mul ebx\n" +
+            "dec ecx\n" +
+            "jmp " + start + "\n" +
+            end + ":\n"
+
+        );
         delete $1;
         delete $3;
     }
