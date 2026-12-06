@@ -313,10 +313,26 @@ loop:
            ss << get_line_number() << ": Type error." << std::endl;
            error( ss.str().c_str() );
         }
-        $$ = new std::string("");
+        std::string start = new_label();
+        std::string end = new_label();
+        std::string var = symbol_table[*$2].label;
+        $$ = new std::string("" +
+            $4->expr_code +
+            "mov [" + var + "], eax\n" +
+            start + ":\n" +
+            $6->expr_code +
+            "cmp [" + var + "], eax\n" +
+            "ja near " + end + "\n" +
+            *$8 +
+            "inc dword [" + var + "]\n" +
+            "jmp " + start + "\n" +
+            end + ":\n"
+        );
+
         delete $2;
         delete $4;
         delete $6;
+        delete $8;
     }
 ;
 
