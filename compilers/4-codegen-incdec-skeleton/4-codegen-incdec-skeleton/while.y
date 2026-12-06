@@ -556,7 +556,9 @@ expression:
 			ss << "Non-integer value can not be incremented!" << std::endl;
 			error( ss.str().c_str() );
         }
-        $$ = new expression_descriptor(integer, "");
+        $$ = new expression_descriptor(integer, 
+        "mov eax, [" + symbol_table[*$1].label + "]\n" +
+        "inc dword [" + symbol_table[*$1].label + "]\n");
         delete $1;
     }
 |
