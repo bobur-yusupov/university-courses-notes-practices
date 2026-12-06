@@ -557,8 +557,8 @@ expression:
 			error( ss.str().c_str() );
         }
         $$ = new expression_descriptor(integer, 
-        "mov eax, [" + symbol_table[*$1].label + "]\n" +
-        "inc dword [" + symbol_table[*$1].label + "]\n");
+        "inc dword [" + symbol_table[*$1].label + "]\n" +
+        "mov eax, [" + symbol_table[*$1].label + "]\n");
         delete $1;
     }
 |
@@ -576,7 +576,9 @@ expression:
 			ss << "Non-integer value can not be decremented!" << std::endl;
 			error( ss.str().c_str() );
         }
-        $$ = new expression_descriptor(integer, "");
+        $$ = new expression_descriptor(integer, 
+        "dec dword [" + symbol_table[*$1].label + "]\n" +
+        "mov eax, [" + symbol_table[*$1].label + "]\n");
         delete $1;
     }
 ; 
