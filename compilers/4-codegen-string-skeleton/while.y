@@ -37,7 +37,7 @@
 %token T_FALSE
 %token <name> T_ID
 %token T_STRING
-%token T_STRING_LIT
+%token <name> T_STRING_LIT
 %token T_LENGTH;
 
 %left T_OR T_AND
