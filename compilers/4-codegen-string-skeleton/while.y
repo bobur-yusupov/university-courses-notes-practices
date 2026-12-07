@@ -64,6 +64,8 @@ program:
                 std::cout << v.second.label << ": resd 1" << std::endl;
             if(v.second.decl_type == boolean)
                 std::cout << v.second.label << ": resb 1" << std::endl;
+            if(v.second.decl_type == string_type)
+                std::cout << v.second.label << ": resd 1" << std::endl;
         }
         std::cout << std::endl;
         std::cout << "segment .text" << std::endl;
