@@ -1,6 +1,6 @@
 import java.util.concurrent.ThreadLocalRandom;
 
-public class Astronaut /* TODO: Implement the interface that lets an Astronaut be passed to new Thread(...) */ {
+public class Astronaut implements Runnable /* TODO: Implement the interface that lets an Astronaut be passed to new Thread(...) */ {
     // Given code: every astronaut goes outside 3 times.
     public static final int TRIPS = 3;
     private static final String[] MINERALS = {"basalt", "hematite", "olivine", "ice"};
@@ -11,16 +11,31 @@ public class Astronaut /* TODO: Implement the interface that lets an Astronaut b
         this.name = name;
     }
 
+    @Override
     public void run() {
         // Exercise 1
-        // TODO: Repeat TRIPS times:
-        //   1. rest for a random time between 100 and 300 ms,
-        //   2. (Exercise 3) check the oxygen: Base.checkOxygen(name),
-        //   3. go outside: explore() returns what the astronaut found,
-        //   4. write it into the logbook: Base.writeLogbook(name, <what was found>),
-        //   5. (Exercise 2) report to Earth: Base.report(name).
-        // TODO: After the trips, log: <name> has finished
-        // TODO: If an InterruptedException happens, log: <name> was interrupted
+        try {
+            // TODO: Repeat TRIPS times:
+            for (int i = 1; i <= TRIPS; i++) {
+            //   1. rest for a random time between 100 and 300 ms,
+                Thread.sleep(
+                    ThreadLocalRandom.current().nextInt(100, 301)
+                );
+            //   2. (Exercise 3) check the oxygen: Base.checkOxygen(name),
+                Base.checkOxygen(name);
+            //   3. go outside: explore() returns what the astronaut found,
+                String foundLog = explore();
+            //   4. write it into the logbook: Base.writeLogbook(name, <what was found>),
+                Base.writeLogbook(name, foundLog);
+            //   5. (Exercise 2) report to Earth: Base.report(name).
+                Base.report(name);
+            }
+            // TODO: After the trips, log: <name> has finished
+            log(name + " has finished");
+        } catch (InterruptedException e) {
+            // TODO: If an InterruptedException happens, log: <name> was interrupted
+            log(name + " was interrupted");
+        }
     }
 
     // Given code, do not modify: a trip outside takes 300 ms. Returns what the astronaut found.
