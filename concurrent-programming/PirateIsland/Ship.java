@@ -8,9 +8,9 @@ public class Ship {
 
     // Exercise 2
     // TODO: Create the rowboat as a static field: a BlockingQueue<Integer> with room for 2 loads of gold.
-    public static BlockingQueue<Integer> rowboard = new ArrayBlockingQueue<>(2);
+    public static BlockingQueue<Integer> rowboat = new ArrayBlockingQueue<>(2);
     // TODO: Create a static int goldInHold: the gold stored on the ship.
-    public static int goldInHold = 0;
+    private static int goldInHold = 0;
     public static final Object lock = new Object();
 
     // Exercise 3
@@ -19,15 +19,27 @@ public class Ship {
     public static void load(int gold) throws InterruptedException {
         // Exercise 2
         // TODO: Put the gold into the rowboat. If the rowboat is full, wait until there is room.
-        rowboard.put(gold);
+        rowboat.put(gold);
     }
 
     public static void quartermaster() {
         // Exercise 2
-        // TODO: Take the loads out of the rowboat one by one; if the rowboat is empty, wait for the next load.
-        // TODO: Store each load with store(gold).
-        // TODO: When the load is NO_MORE_GOLD, stop, and log: Quartermaster: the rowboat is empty
-        // TODO: If an InterruptedException happens, log: Quartermaster was interrupted
+        try {
+            while (true) {
+                // TODO: Take the loads out of the rowboat one by one; if the rowboat is empty, wait for the next load.
+                int load = rowboat.take();
+                // TODO: When the load is NO_MORE_GOLD, stop, and log: Quartermaster: the rowboat is empty
+                if (load == NO_MORE_GOLD) {
+                    log("Quartermaster: the rowboat is empty");
+                    break;
+                }
+                // TODO: Store each load with store(gold).
+                store(load);
+            }
+        } catch (InterruptedException e) {
+            // TODO: If an InterruptedException happens, log: Quartermaster was interrupted
+            log("Quartermaster was interrupted");
+        }
     }
 
     public static void store(int gold) {
@@ -35,7 +47,7 @@ public class Ship {
         // TODO: Add the gold to goldInHold, then log: Quartermaster stores <gold> gold (hold: <goldInHold>)
         synchronized (lock) {
             goldInHold += gold;
-            log("Quartermaster stores " + gold + " gold");
+            log("Quartermaster stores " + gold + " gold (hold: " + goldInHold + ")");
             lock.notifyAll();
         }
 
@@ -47,10 +59,10 @@ public class Ship {
     public static int goldInHold() {
         // Exercise 2
         // TODO: Return goldInHold.
+        return goldInHold;
 
         // Exercise 3
         // TODO: Read goldInHold while holding the lock of hold.
-        return 0;
     }
 
     public static void captain() {

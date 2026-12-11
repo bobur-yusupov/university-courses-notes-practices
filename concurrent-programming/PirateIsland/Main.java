@@ -9,6 +9,10 @@ public class Main {
     public static void main(String[] args) throws Exception {
         // Exercise 2
         // TODO: Start Ship.quartermaster() on a separate thread.
+        Thread worker1 = new Thread(() -> {
+            Ship.quartermaster();
+        });
+        worker1.start();
 
         // Exercise 3
         // TODO: Start Ship.captain() on a separate thread.
@@ -22,7 +26,11 @@ public class Main {
         List<Future<Integer>> futures = new ArrayList<>();
         for (int i = 0; i <= Island.SPOTS - 1; i++) {
             int spot = i;
-            Future<Integer> future = pool.submit(() -> Island.dig(spot));
+            Future<Integer> future = pool.submit(() -> {
+                int gold = Island.dig(spot);
+                Ship.load(gold);
+                return gold;
+            });
             futures.add(future);
         }
         // Exercise 2: the task also puts the gold into the rowboat with Ship.load(gold), before it returns.
@@ -37,8 +45,10 @@ public class Main {
 
         // Exercise 2
         // TODO: Put the poison pill into the rowboat: Ship.load(Ship.NO_MORE_GOLD).
+        Ship.load(Ship.NO_MORE_GOLD);
         // TODO: Wait until the quartermaster's thread finishes, then print: Gold in the hold: <Ship.goldInHold()>
-
+        worker1.join();
+        System.out.println("Gold in the hold: " + Ship.goldInHold());
         // Exercise 3
         // TODO: Wait until the captain's thread finishes.
     }
