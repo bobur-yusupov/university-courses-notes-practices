@@ -15,13 +15,13 @@ public class MealPickupSimulator {
         COOK_COUNT * MEALS_PER_TYPE;
 
     // TODO: Create a suitable shared inventory map.
-    private static final Map<String, Integer> INVENTORY = null;
+    private static final Map<String, Integer> INVENTORY = new ConcurrentHashMap<>();
 
     // TODO: Create a blocking queue with capacity TWO.
-    private static final BlockingQueue<String> COUNTER = null;
+    private static final BlockingQueue<String> COUNTER = new ArrayBlockingQueue<>(2);
 
     // TODO: Create an executor with room for all actors.
-    private static final ExecutorService EXECUTOR = null;
+    private static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(STUDENT_COUNT);
 
     public static void main(String[] args)
             throws InterruptedException {
