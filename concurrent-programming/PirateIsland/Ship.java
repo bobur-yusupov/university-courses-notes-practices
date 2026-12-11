@@ -1,3 +1,5 @@
+import java.util.concurrent.*;
+
 public class Ship {
     // Given code: the poison pill of the rowboat. After it, no more gold comes.
     public static final int NO_MORE_GOLD = -1;
@@ -6,7 +8,10 @@ public class Ship {
 
     // Exercise 2
     // TODO: Create the rowboat as a static field: a BlockingQueue<Integer> with room for 2 loads of gold.
+    public static BlockingQueue<Integer> rowboard = new ArrayBlockingQueue<>(2);
     // TODO: Create a static int goldInHold: the gold stored on the ship.
+    public static int goldInHold = 0;
+    public static final Object lock = new Object();
 
     // Exercise 3
     // TODO: Create a static Object hold: the lock that guards goldInHold.
@@ -14,6 +19,7 @@ public class Ship {
     public static void load(int gold) throws InterruptedException {
         // Exercise 2
         // TODO: Put the gold into the rowboat. If the rowboat is full, wait until there is room.
+        rowboard.put(gold);
     }
 
     public static void quartermaster() {
@@ -27,6 +33,11 @@ public class Ship {
     public static void store(int gold) {
         // Exercise 2
         // TODO: Add the gold to goldInHold, then log: Quartermaster stores <gold> gold (hold: <goldInHold>)
+        synchronized (lock) {
+            goldInHold += gold;
+            log("Quartermaster stores " + gold + " gold");
+            lock.notifyAll();
+        }
 
         // Exercise 3
         // TODO: Do the above while holding the lock of hold,
