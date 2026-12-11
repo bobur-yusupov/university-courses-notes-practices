@@ -16,6 +16,10 @@ public class Main {
 
         // Exercise 3
         // TODO: Start Ship.captain() on a separate thread.
+        Thread worker2 = new Thread(() -> {
+            Ship.captain();
+        });
+        worker2.start();
 
         // Exercise 1
         // TODO: Create an ExecutorService with CREW threads.
@@ -51,5 +55,6 @@ public class Main {
         System.out.println("Gold in the hold: " + Ship.goldInHold());
         // Exercise 3
         // TODO: Wait until the captain's thread finishes.
+        worker2.join();
     }
 }
