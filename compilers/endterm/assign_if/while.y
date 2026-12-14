@@ -186,7 +186,25 @@ assignment:
 /* --------------------Skeleton--------------------  */
     T_ID T_ASSIGN expression T_IF expression T_SEMICOLON
     {
-    
+        if( $5->expr_type != boolean)
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error." << std::endl;
+            error( ss.str().c_str() );
+        }
+        
+        std::string true_case = new_label();
+        std::string end = new_label();
+
+        $$ = new std::string(""
+            + $5->expr_code
+            + "cmp al, 1\n"
+            + "jne near " + end + "\n"
+            + $3->expr_code + "\n"
+            + end + ":\n"
+        );
+
+        delete $5;
     }
 /* --------------------Skeleton--------------------  */
 ;
