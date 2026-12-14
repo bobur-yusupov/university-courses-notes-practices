@@ -186,21 +186,33 @@ assignment:
 /* --------------------Skeleton--------------------  */
     T_ID T_ASSIGN expression T_IF expression T_SEMICOLON
     {
+        if ( symbol_table.count(*$1) == 0 )
+        {
+            std::stringstream ss;
+            ss << "Undeclared variable: " << *$1 << std::endl;
+            error( ss.str().c_str() );
+        }
         if( $5->expr_type != boolean)
         {
             std::stringstream ss;
             ss << get_line_number() << ": Type error." << std::endl;
             error( ss.str().c_str() );
         }
+        if( symbol_table[*$1].decl_type != $3->expr_type )
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error." << std::endl;
+            error( ss.str().c_str() );
+        }
         
-        std::string true_case = new_label();
         std::string end = new_label();
 
         $$ = new std::string(""
             + $5->expr_code
             + "cmp al, 1\n"
             + "jne near " + end + "\n"
-            + $3->expr_code + "\n"
+            + $3->expr_code
+            + "mov [" + symbol_table[*$1].label + "], eax\n"
             + end + ":\n"
         );
 
