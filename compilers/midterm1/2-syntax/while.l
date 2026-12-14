@@ -47,6 +47,11 @@ mod         return Parser::T_MOD;
 true        return Parser::T_TRUE;
 false       return Parser::T_FALSE;
 
+try         return Parser::T_TRY;
+catch       return Parser::T_CATCH;
+endtry      return Parser::T_ENDTRY;
+"->"        return Parser::T_ARROW_RIGHT;
+
 "#".*\n    // nothing to do
 
 {LETTER}({LETTER}|{DIGIT}|_)*    return Parser::T_ID;

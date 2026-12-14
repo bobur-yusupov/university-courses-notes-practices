@@ -19,6 +19,8 @@
 %token T_NUM
 %token T_ID
 
+%token T_TRY T_CATCH T_ENDTRY T_ARROW_RIGHT
+
 // later line = the operator has higher priority
 %left T_OR T_AND
 %left T_EQ
@@ -103,6 +105,30 @@ statement:
     loop
     {
         std::cout << "statement -> loop" << std::endl;
+    }
+|
+    try
+    {
+        std::cout << "statement -> try" << std::endl;
+    } 
+;
+
+try:
+    T_TRY statements catch T_ENDTRY
+    {
+        std::cout << "try -> T_TRY statements catch T_ENDTRY" << std::endl;
+    }
+;
+
+catch:
+    T_CATCH T_ID T_ARROW_RIGHT statements
+    {
+        std::cout << "catch -> T_CATCH T_ID T_ARROW_RIGHT statements" << std::endl;
+    }
+|
+    catch T_CATCH T_ID T_ARROW_RIGHT statements
+    {
+        std::cout << "catch -> catch T_CATCH T_ID T_ARROW_RIGHT statements" << std::endl;
     }
 ;
 
