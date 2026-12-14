@@ -558,16 +558,30 @@ min_list:
     expression
     {
         $$ = new expression_descriptor($1->expr_type, ""
-            + $1->expr_code + "\n"
+            + $1->expr_code
         );
+
+        delete $1;
     }
 |
     //multi-member list
     min_list T_COMMA expression
     {
+        std::string min = new_label();
+        std::string end = new_label();
+
         $$ = new expression_descriptor($1->expr_type, ""
-            + $3->expr_code + "\n"
+            + $1->expr_code
+            + "push eax\n"
+            + $3->expr_code
+            + "pop ebx\n"
+            + "cmp eax, ebx\n"
+            + "jbe " + end + "\n"
+            + "mov eax, ebx\n\n"
+            + end + ": \n"
         );
+
+        delete $3;
     }
 ;
 /* --------------------Skeleton--------------------  */
