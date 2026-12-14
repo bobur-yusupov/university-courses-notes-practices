@@ -1,0 +1,5 @@
+program testassignunless
+	boolean a;
+begin
+	a := 111 unless true; 	# can't assign an integer to a boolean
+end

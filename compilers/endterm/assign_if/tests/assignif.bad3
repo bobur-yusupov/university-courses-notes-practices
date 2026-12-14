@@ -1,0 +1,5 @@
+program testassignif
+	integer a;
+begin
+	b := 111 if true; 	# can't assign to an undeclared variable
+end

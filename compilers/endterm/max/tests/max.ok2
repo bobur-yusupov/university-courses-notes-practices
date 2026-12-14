@@ -1,0 +1,13 @@
+program maxtest
+	integer a;
+	integer b;
+	integer c;
+	boolean d;
+begin
+	a := 10 + 60 * 2;
+	b := a + 0 * 19;
+	c := a + b;
+	
+	d := 14040 = max(a*9, b*3, a+b, c, 1230, 100*a + 10*b - c, a*2);
+	write(d);
+end

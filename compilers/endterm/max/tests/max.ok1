@@ -1,0 +1,17 @@
+program maxtest
+	integer a;
+	integer b;
+begin
+	a := max (max (5,4,3,2,1),
+	          max (4,3,2,1,5),
+	          max (3,2,1,5,4),
+	          max (2,1,5,4,3),
+	          max (1,5,4,3,2));
+	
+	write(a = 5);
+	
+	a := 21;
+	
+	b := max(a,2*a,3*a,4*a,5*a,6*a,7*a);
+	write(b = a*7);
+end

@@ -1,0 +1,5 @@
+program testassignif
+	boolean a;
+begin
+	a := 111 if true; 	# can't assign an integer to a boolean
+end

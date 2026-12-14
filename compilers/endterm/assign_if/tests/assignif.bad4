@@ -1,0 +1,5 @@
+program testassignif
+	integer a;
+begin
+	a := 111 if a + 100; 	# the guard in the if needs to be a boolean
+end

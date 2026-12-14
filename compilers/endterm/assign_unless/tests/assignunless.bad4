@@ -1,0 +1,5 @@
+program testassignunless
+	integer a;
+begin
+	a := 111 unless a + 100; 	# the guard in the if needs to be a boolean
+end

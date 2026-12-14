@@ -1,0 +1,5 @@
+program mintest
+	boolean a;
+begin
+	a := min(10,11,12); 	# minimum doesn't return a boolean
+end

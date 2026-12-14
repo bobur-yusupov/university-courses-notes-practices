@@ -1,0 +1,11 @@
+program testassignunless
+	integer a;
+	integer b;
+begin
+	b := 0;
+	a := 10 unless b > 10;
+	b := a unless a < 5;
+	
+	write(a = 10);
+	write(b = 10); 
+end

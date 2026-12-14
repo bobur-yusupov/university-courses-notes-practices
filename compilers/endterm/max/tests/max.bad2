@@ -1,0 +1,5 @@
+program maxtest
+	integer a;
+begin
+	a := max(10,11,12, true, 14); 	# the list given to min shouldn't include booleans
+end
