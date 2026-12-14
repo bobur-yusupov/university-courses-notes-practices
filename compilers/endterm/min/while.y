@@ -9,7 +9,7 @@
   expression_descriptor *expr_desc;
 }
 
-%type <expr_desc> expression
+%type <expr_desc> expression min_list
 %type <code> statement statements assignment read write branch loop
 
 
@@ -549,7 +549,7 @@ expression:
 |
     T_MIN T_OPEN min_list T_CLOSE
     {
-    
+        $$ = $3;
     }
 ;
 
@@ -557,13 +557,17 @@ min_list:
     //singleton list
     expression
     {
-    
+        $$ = new expression_descriptor($1->expr_type, ""
+            + $1->expr_code + "\n"
+        );
     }
 |
     //multi-member list
     min_list T_COMMA expression
     {
-    
+        $$ = new expression_descriptor($1->expr_type, ""
+            + $3->expr_code + "\n"
+        );
     }
 ;
 /* --------------------Skeleton--------------------  */
