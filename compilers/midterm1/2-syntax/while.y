@@ -19,7 +19,7 @@
 %token T_NUM
 %token T_ID
 
-%token T_TRY T_CATCH T_ENDTRY T_ARROW_RIGHT
+%token T_TRY T_CATCH T_ENDTRY T_ARROW_RIGHT T_THROW T_FINALLY
 
 // later line = the operator has higher priority
 %left T_OR T_AND
@@ -110,25 +110,43 @@ statement:
     try
     {
         std::cout << "statement -> try" << std::endl;
-    } 
+    }
+|
+    T_THROW T_ID T_SEMICOLON
+    {
+        std::cout << "statement -> T_THROW T_ID T_SEMICOLON" << std::endl;
+    }
 ;
 
 try:
-    T_TRY statements catch T_ENDTRY
+    T_TRY statements catches T_ENDTRY
     {
-        std::cout << "try -> T_TRY statements catch T_ENDTRY" << std::endl;
+        std::cout << "try -> T_TRY statements catches T_ENDTRY" << std::endl;
+    }
+|
+    T_TRY statements catches finally_clause T_ENDTRY
+    {
+        std::cout << "try -> T_TRY statements catches finally_clause T_ENDTRY" << std::endl;
     }
 ;
 
-catch:
+catches:
+    catch_clause
+|
+    catches catch_clause
+;
+
+catch_clause:
     T_CATCH T_ID T_ARROW_RIGHT statements
     {
-        std::cout << "catch -> T_CATCH T_ID T_ARROW_RIGHT statements" << std::endl;
+        std::cout << "catch_clause -> T_CATCH T_ID T_ARROW_RIGHT statements" << std::endl;
     }
-|
-    catch T_CATCH T_ID T_ARROW_RIGHT statements
+;
+
+finally_clause:
+    T_FINALLY T_ARROW_RIGHT statements
     {
-        std::cout << "catch -> catch T_CATCH T_ID T_ARROW_RIGHT statements" << std::endl;
+        std::cout << "finally_clause -> T_FINALLY T_ARROW_RIGHT statements" << std::endl;
     }
 ;
 

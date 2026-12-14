@@ -51,6 +51,8 @@ try         return Parser::T_TRY;
 catch       return Parser::T_CATCH;
 endtry      return Parser::T_ENDTRY;
 "->"        return Parser::T_ARROW_RIGHT;
+throw       return Parser::T_THROW;
+finally     return Parser::T_FINALLY;
 
 "#".*\n    // nothing to do
 
