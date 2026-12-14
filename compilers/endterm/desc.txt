@@ -1,0 +1,69 @@
+Assign-if:
+
+Implement assign-if, a conditional version of assign. After a regular assignment, you can put an `if` clause with a condition. The assignment only happens if the condition is true. If the condition evaluates to false, no assignment happens, so the value of the variable stays the same.
+
+```
+var_a := 10 if 10 < 20;      # the condition is true, var_a is now 10
+var_a := 20 if 20 < 10;      # the condition is false, var_a still equals 10
+ 
+```
+
+The scanning and parsing has already been implemented for you. For the semantics, similar checks should be performed to the normal assignment. In addition, you'll need to check if the condition is a boolean. The 4 `.bad` tests in the `tests` folder should all give errors.
+
+For the code generation, this new assignment should work as described above. Note that you may need separate cases for assigning integers and booleans. The two `.ok` tests in the `tests` folder should both compile, and after running the code they should both print only `true`-s to the terminal.
+
+Just because these unit tests work, doesn't necessarily mean your implementation is correct. You may write your own tests to check things out. When you submit this task, make sure to put EVERYTHING in the ZIP, generated files included. If you did the code generation part, include at least 1 `.asm` file.
+
+
+Min:
+
+Implement the `min(...)` expression, which can calculate the minimum value in a list of arguments. This list doesn't have a fixed length, but it always has at least one element. (Note that an empty list should give a parse-error, but this is already implemented for you.) The list can contain complex expressions, not just numbers.
+
+```
+var_a := min(30,20,10,40);                  # var_a equals 10
+var_b := min(10*2,20*2) + min(30*3,40*3);   # var_b equals 110
+```
+
+The scanning and parsing has already been implemented for you. For the semantics, all of the expressions inside the argument list should be integers. `min(...)` expressions return integers. The two `.bad` tests should give errors.
+
+For the code generation, you can "recursively" calculate the minimum value, using the same structure the `min_list` non-terminal is put together. Think of what the minimum is for one element, and what it is for a single element plus an (already evaluated!!) list of elements. The two `.ok` tests should both compile, and after running the code they should both print only `true`-s on the terminal.
+
+*Hint: `min_list` doesn't have an attribute yet, you should give it one. But which? After you think up an implementation, it should be obvious.*
+
+Just because these unit tests work, doesn't necessarily mean your implementation is correct. You may write your own tests to check things out. When you submit this task, make sure to put EVERYTHING in the ZIP, generated files included. If you did the code generation part, include at least 1 `.asm` file.
+
+
+Assign-unless:
+
+Implement assign-unless, a conditional version of assign. After a regular assignment, you can put an `unless` clause with a condition. The assignment only happens if the condition is false. If the condition evaluates to true, no assignment happens, so the value of the variable stays the same.
+
+```
+var_a := 10 unless 10 > 20;      # the condition is false, var_a is now 10
+var_a := 20 unless 20 > 10;      # the condition is true, var_a still equals 10
+ 
+```
+
+The scanning and parsing has already been implemented for you. For the semantics, similar checks should be performed to the normal assignment. In addition, you'll need to check if the condition is a boolean. The 4 `.bad` tests in the `tests` folder should all give errors.
+
+For the code generation, this new assignment should work as described above. Note that you may need separate cases for assigning integers and booleans. The two `.ok` tests in the `tests` folder should both compile, and after running the code they should both print only `true`-s to the terminal.
+
+Just because these unit tests work, doesn't necessarily mean your implementation is correct. You may write your own tests to check things out. When you submit this task, make sure to put EVERYTHING in the ZIP, generated files included. If you did the code generation part, include at least 1 `.asm` file.
+
+
+Max:
+
+Implement the `max(...)` expression, which can calculate the maximum value in a list of arguments. This list doesn't have a fixed length, but it always has at least one element. (Note that an empty list should give a parse-error, but this is already implemented for you.) The list can contain complex expressions, not just numbers.
+
+```
+var_a := max(30,20,10,40);                  # var_a equals 40
+var_b := max(10*2,20*2) + max(30*3,40*3);   # var_b equals 180
+```
+
+The scanning and parsing has already been implemented for you. For the semantics, all of the expressions inside the argument list should be integers. `max(...)` expressions return integers. The two `.bad` tests should give errors.
+
+For the code generation, you can "recursively" calculate the minimum value, using the same structure the `max_list` non-terminal is put together. Think of what the maximum is for one element, and what it is for a single element plus an (already evaluated!!) list of elements. The two `.ok` tests should both compile, and after running the code they should both print only `true`-s on the terminal.
+
+*Hint: `max_list` doesn't have an attribute yet, you should give it one. But which? After you think up an implementation, it should be obvious.*
+
+Just because these unit tests work, doesn't necessarily mean your implementation is correct. You may write your own tests to check things out. When you submit this task, make sure to put EVERYTHING in the ZIP, generated files included. If you did the code generation part, include at least 1 `.asm` file.
+
