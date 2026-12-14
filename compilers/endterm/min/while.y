@@ -557,6 +557,12 @@ min_list:
     //singleton list
     expression
     {
+        if($1->expr_type != integer)
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error." << std::endl;
+            error( ss.str().c_str() );
+        }
         $$ = new expression_descriptor($1->expr_type, ""
             + $1->expr_code
         );
@@ -567,10 +573,15 @@ min_list:
     //multi-member list
     min_list T_COMMA expression
     {
-        std::string min = new_label();
+        if($3->expr_type != integer)
+        {
+            std::stringstream ss;
+            ss << get_line_number() << ": Type error." << std::endl;
+            error( ss.str().c_str() );
+        }
         std::string end = new_label();
 
-        $$ = new expression_descriptor($1->expr_type, ""
+        $$ = new expression_descriptor(integer, ""
             + $1->expr_code
             + "push eax\n"
             + $3->expr_code
@@ -581,6 +592,7 @@ min_list:
             + end + ": \n"
         );
 
+        delete $1;
         delete $3;
     }
 ;
